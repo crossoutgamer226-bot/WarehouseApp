@@ -1,0 +1,213 @@
+﻿<Window x:Class="WarehouseApp.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Настройки системы" Height="600" Width="850"
+        WindowStartupLocation="CenterOwner"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        MouseLeftButtonDown="Window_MouseLeftButtonDown">
+
+    <Window.Resources>
+        <!-- Полноценный темный шаблон для ComboBox -->
+        <ControlTemplate x:Key="DarkComboBoxTemplate" TargetType="ComboBox">
+            <Grid>
+                <ToggleButton Name="ToggleButton"
+                              Background="{TemplateBinding Background}"
+                              BorderBrush="{TemplateBinding BorderBrush}"
+                              BorderThickness="{TemplateBinding BorderThickness}"
+                              Focusable="false"
+                              IsChecked="{Binding Path=IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
+                              ClickMode="Press">
+                    <ToggleButton.Template>
+                        <ControlTemplate TargetType="ToggleButton">
+                            <Border x:Name="Border" Background="#121829" BorderBrush="#2A3B5E" BorderThickness="1" CornerRadius="8">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition />
+                                        <ColumnDefinition Width="30" />
+                                    </Grid.ColumnDefinitions>
+                                    <Path x:Name="Arrow" Grid.Column="1" Fill="#A0AEC0" HorizontalAlignment="Center" VerticalAlignment="Center" Data="M 0 0 L 4 4 L 8 0 Z"/>
+                                </Grid>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Border" Property="BorderBrush" Value="#4C6EF5"/>
+                                    <Setter TargetName="Border" Property="Background" Value="#1A2238"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </ToggleButton.Template>
+                </ToggleButton>
+
+                <ContentPresenter Name="ContentSite"
+                                  IsHitTestVisible="False"
+                                  Content="{TemplateBinding SelectionBoxItem}"
+                                  ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                                  ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}"
+                                  Margin="12,0,30,0"
+                                  VerticalAlignment="Center"
+                                  HorizontalAlignment="Left" />
+
+                <Popup Name="Popup"
+                       Placement="Bottom"
+                       IsOpen="{TemplateBinding IsDropDownOpen}"
+                       AllowsTransparency="True"
+                       Focusable="False"
+                       PopupAnimation="Slide">
+                    <Grid Name="DropDown"
+                          SnapsToDevicePixels="True"
+                          MinWidth="{TemplateBinding ActualWidth}"
+                          MaxHeight="{TemplateBinding MaxDropDownHeight}">
+                        <Border x:Name="DropDownBorder"
+                                Background="#121829"
+                                BorderThickness="1"
+                                BorderBrush="#3A4B7C"
+                                CornerRadius="8"
+                                Margin="0,4,0,0"/>
+                        <ScrollViewer Margin="4,6,4,6" SnapsToDevicePixels="True">
+                            <StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Contained" />
+                        </ScrollViewer>
+                    </Grid>
+                </Popup>
+            </Grid>
+        </ControlTemplate>
+
+        <Style TargetType="ComboBox">
+            <Setter Property="Template" Value="{StaticResource DarkComboBoxTemplate}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="FontSize" Value="13"/>
+        </Style>
+
+        <Style TargetType="ComboBoxItem">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Padding" Value="10,8"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBoxItem">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}" CornerRadius="6">
+                            <ContentPresenter />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsHighlighted" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#2A3B5E"/>
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#3A4B7C"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Border Background="#0A0E1A" CornerRadius="22" BorderBrush="#2D3748" BorderThickness="1">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="220"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Левая навигация -->
+            <Border Grid.Column="0" Background="#0E1424" CornerRadius="22,0,0,22" BorderBrush="#1E2640" BorderThickness="0,0,1,0">
+                <StackPanel Margin="15,25">
+                    <StackPanel Orientation="Horizontal" Margin="5,0,0,20">
+                        <Border Width="28" Height="28" CornerRadius="6" Background="#1E2640" BorderBrush="#3A4B7C" BorderThickness="1" Margin="0,0,8,0" Padding="2">
+                            <Image Source="Images/logo.ico" Stretch="Uniform"/>
+                        </Border>
+                        <TextBlock Text="Учет складских" FontSize="13" FontWeight="Bold" Foreground="White" VerticalAlignment="Center"/>
+                    </StackPanel>
+
+                    <TextBlock x:Name="txtSettingsMenuHeader" Text="НАСТРОЙКИ" FontSize="10" Foreground="#64748B" FontWeight="Bold" Margin="10,0,0,10"/>
+
+                    <Button x:Name="btnTabGeneral" Content="⚙️ Общие" Click="TabGeneral_Click" Style="{StaticResource MenuButtonStyle}" Margin="0,0,0,5"/>
+                    <Button x:Name="btnTabInterface" Content="🖥️ Интерфейс" Click="TabInterface_Click" Style="{StaticResource MenuButtonStyle}" Margin="0,0,0,5"/>
+                    <Button x:Name="btnTabSecurity" Content="🔒 Безопасность" Click="TabSecurity_Click" Style="{StaticResource MenuButtonStyle}" Margin="0,0,0,5"/>
+                    <Button x:Name="btnTabAbout" Content="ℹ️ О системе" Click="TabAbout_Click" Style="{StaticResource MenuButtonStyle}" Margin="0,0,0,5"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Правая панель -->
+            <Grid Grid.Column="1" Margin="25">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <Grid Grid.Row="0" Margin="0,0,0,20">
+                    <TextBlock x:Name="txtSettingsTitle" Text="Общие параметры" FontSize="18" FontWeight="Bold" Foreground="White" VerticalAlignment="Center"/>
+                    <Button Content="✕" Width="30" Height="30" Background="Transparent" Foreground="#A0AEC0" 
+                            BorderThickness="0" FontSize="12" Cursor="Hand" Click="BtnClose_Click" HorizontalAlignment="Right"/>
+                </Grid>
+
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <!-- ОБЩИЕ -->
+                        <StackPanel x:Name="panelGeneral" Visibility="Visible">
+                            <TextBlock x:Name="lblLangTitle" Text="Язык интерфейса" FontSize="13" Foreground="#A0AEC0" Margin="0,0,0,8"/>
+                            <ComboBox x:Name="comboLanguage">
+                                <ComboBoxItem Content="Русский" IsSelected="True"/>
+                                <ComboBoxItem Content="English"/>
+                            </ComboBox>
+                        </StackPanel>
+
+                        <!-- ИНТЕРФЕЙС -->
+                        <StackPanel x:Name="panelInterface" Visibility="Collapsed">
+                            <TextBlock Text="Тема оформления" FontSize="13" Foreground="#A0AEC0" Margin="0,0,0,8"/>
+                            <ComboBox x:Name="comboTheme" Margin="0,0,0,20">
+                                <ComboBoxItem Content="Темная (Dark Glass)" IsSelected="True"/>
+                                <ComboBoxItem Content="Светлая (Light)"/>
+                            </ComboBox>
+
+                            <TextBlock Text="Размер шрифта" FontSize="13" Foreground="#A0AEC0" Margin="0,0,0,8"/>
+                            <ComboBox x:Name="comboFontSize" Margin="0,0,0,20">
+                                <ComboBoxItem Content="Маленький (12px)"/>
+                                <ComboBoxItem Content="Стандартный (14px)" IsSelected="True"/>
+                                <ComboBoxItem Content="Увеличенный (16px)"/>
+                            </ComboBox>
+
+                            <TextBlock Text="Цветовая подсветка акцента" FontSize="13" Foreground="#A0AEC0" Margin="0,0,0,8"/>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                                <RadioButton x:Name="rbAccentPurple" Content=" Неоново-фиолетовый" IsChecked="True" Foreground="White" Margin="0,0,15,0"/>
+                                <RadioButton x:Name="rbAccentBlue" Content=" Синий акцент" Foreground="White"/>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <!-- БЕЗОПАСНОСТЬ -->
+                        <StackPanel x:Name="panelSecurity" Visibility="Collapsed">
+                            <TextBlock Text="Смена пароля пользователя" FontSize="15" FontWeight="Bold" Foreground="White" Margin="0,0,0,15"/>
+
+                            <TextBlock Text="Текущий пароль" FontSize="12" Foreground="#A0AEC0" Margin="0,0,0,5"/>
+                            <PasswordBox x:Name="txtOldPassword" Height="32" Background="#121829" Foreground="White" BorderBrush="#2A3B5E" Padding="8,0" VerticalContentAlignment="Center" Margin="0,0,0,15"/>
+
+                            <TextBlock Text="Новый пароль" FontSize="12" Foreground="#A0AEC0" Margin="0,0,0,5"/>
+                            <PasswordBox x:Name="txtNewPassword" Height="32" Background="#121829" Foreground="White" BorderBrush="#2A3B5E" Padding="8,0" VerticalContentAlignment="Center" Margin="0,0,0,15"/>
+
+                            <Button Content="💾 Обновить пароль" Click="BtnChangePassword_Click" Width="160" Height="32" 
+                                    Background="#1E2640" Foreground="White" BorderBrush="#3A4B7C" BorderThickness="1" Cursor="Hand" HorizontalAlignment="Left"/>
+                        </StackPanel>
+
+                        <!-- О СИСТЕМЕ -->
+                        <StackPanel x:Name="panelAbout" Visibility="Collapsed">
+                            <TextBlock Text="Система учета складских операций" FontSize="16" FontWeight="Bold" Foreground="White" Margin="0,0,0,5"/>
+                            <TextBlock Text="Версия: 1.0.4 (WPF + PostgreSQL)" FontSize="13" Foreground="#A0AEC0" Margin="0,0,0,15"/>
+                            <TextBlock Text="Разработано для автоматизации складского учета с поддержкой ролевой модели (RBAC) и защищенного доступа." 
+                                       FontSize="13" Foreground="#CDD6F4" TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+                    <Button x:Name="btnCancel" Content="Отмена" Click="BtnClose_Click" Width="90" Height="32" 
+                            Background="#0E1424" Foreground="#A0AEC0" BorderBrush="#2A3B5E" BorderThickness="1" Cursor="Hand" Margin="0,0,10,0"/>
+                    <Button x:Name="btnSave" Content="Сохранить" Click="BtnSaveSettings_Click" Width="100" Height="32" 
+                            Background="#1E2640" Foreground="White" BorderBrush="#3A4B7C" BorderThickness="1" Cursor="Hand"/>
+                </StackPanel>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>
